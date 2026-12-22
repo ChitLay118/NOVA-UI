@@ -1,0 +1,411 @@
+name: NOVA UI Android Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+      - 'v*.*.*-*'
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'Release VERSION_NAME (semantic version, e.g. 1.0.0)'
+        required: true
+        type: string
+      version_code:
+        description: 'Release VERSION_CODE (strictly increasing positive integer, e.g. 1)'
+        required: true
+        type: string
+      release_notes:
+        description: 'Optional release notes summary'
+        required: false
+        type: string
+        default: ''
+      draft:
+        description: 'Publish as a draft release instead of public'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nova-ui-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    name: Build, Sign, Verify & Publish NOVA UI
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Configure Gradle Caching
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Resolve & Validate Version Properties
+        id: version
+        env:
+          INPUT_VERSION_NAME: ${{ github.event.inputs.version_name }}
+          INPUT_VERSION_CODE: ${{ github.event.inputs.version_code }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            VERSION_NAME="${INPUT_VERSION_NAME// /}"
+            VERSION_CODE="${INPUT_VERSION_CODE// /}"
+            RELEASE_TAG="v${VERSION_NAME}"
+          else
+            # Tag trigger (e.g., v1.0.0)
+            RELEASE_TAG="${REF_NAME}"
+            VERSION_NAME="${REF_NAME#v}"
+            if [[ -n "${INPUT_VERSION_CODE}" ]]; then
+              VERSION_CODE="${INPUT_VERSION_CODE// /}"
+            else
+              # Deterministic increasing version code from commit count offset + run number check
+              VERSION_CODE="$(git rev-list --count HEAD)"
+            fi
+          fi
+
+          if [[ -z "$VERSION_NAME" ]] || ! [[ "$VERSION_NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-.][A-Za-z0-9.]+)?$ ]]; then
+            echo "::error::Invalid VERSION_NAME '$VERSION_NAME'. Expected format like 1.0.0 or 1.2.0-beta.1."
+            exit 1
+          fi
+
+          if ! [[ "$VERSION_CODE" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Invalid VERSION_CODE '$VERSION_CODE'. Must be a positive integer."
+            exit 1
+          fi
+
+          echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "VERSION_CODE=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+          echo "Resolved NOVA UI Release -> VERSION_NAME=$VERSION_NAME, VERSION_CODE=$VERSION_CODE, TAG=$RELEASE_TAG"
+
+      - name: Validate Signing Secrets & Decode Release Keystore
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+
+          for secret_name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [[ -z "${!secret_name:-}" ]]; then
+              echo "::error::Missing required GitHub secret: ${secret_name}. Official release builds never fall back to debug signing."
+              exit 1
+            fi
+          done
+
+          KEYSTORE_FILE="${RUNNER_TEMP}/novaui-release.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
+
+          if [[ ! -s "$KEYSTORE_FILE" ]]; then
+            echo "::error::Decoded keystore file is empty."
+            exit 1
+          fi
+
+          echo "KEYSTORE_PATH=$KEYSTORE_FILE" >> "$GITHUB_ENV"
+          echo "KEYSTORE_READY=true" >> "$GITHUB_OUTPUT"
+          echo "Release keystore decoded securely to temporary runner path."
+
+      - name: Ensure Gradle Wrapper Executable
+        run: |
+          chmod +x gradlew 2>/dev/null || true
+
+      - name: Run Unit Tests
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          ./gradlew :app:testDebugUnitTest \
+            -PVERSION_NAME="${{ steps.version.outputs.VERSION_NAME }}" \
+            -PVERSION_CODE="${{ steps.version.outputs.VERSION_CODE }}" \
+            --stacktrace
+
+      - name: Run Android Lint
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          ./gradlew :app:lintRelease \
+            -PVERSION_NAME="${{ steps.version.outputs.VERSION_NAME }}" \
+            -PVERSION_CODE="${{ steps.version.outputs.VERSION_CODE }}" \
+            -POFFICIAL_RELEASE=true \
+            --continue || echo "::warning::Lint reported findings; inspect lint report artifacts."
+
+      - name: Build Signed Release ABI Split APKs & Universal APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          ./gradlew :app:assembleRelease \
+            -POFFICIAL_RELEASE=true \
+            -PENABLE_ABI_SPLITS=true \
+            -PVERSION_NAME="${{ steps.version.outputs.VERSION_NAME }}" \
+            -PVERSION_CODE="${{ steps.version.outputs.VERSION_CODE }}" \
+            --stacktrace
+
+      - name: Build Signed Release AAB
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          ./gradlew :app:bundleRelease \
+            -POFFICIAL_RELEASE=true \
+            -PVERSION_NAME="${{ steps.version.outputs.VERSION_NAME }}" \
+            -PVERSION_CODE="${{ steps.version.outputs.VERSION_CODE }}" \
+            --stacktrace
+
+      - name: Collect, Rename & Validate Artifacts
+        id: collect
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.VERSION_NAME }}
+          VERSION_CODE: ${{ steps.version.outputs.VERSION_CODE }}
+        run: |
+          set -euo pipefail
+          OUT_DIR="${RUNNER_TEMP}/nova-release-assets"
+          rm -rf "$OUT_DIR"
+          mkdir -p "$OUT_DIR"
+
+          APK_DIR="app/build/outputs/apk/release"
+          AAB_DIR="app/build/outputs/bundle/release"
+
+          ARMV7_SRC="$(find "$APK_DIR" -maxdepth 1 -name '*armeabi-v7a*release*.apk' | head -n 1 || true)"
+          ARM64_SRC="$(find "$APK_DIR" -maxdepth 1 -name '*arm64-v8a*release*.apk' | head -n 1 || true)"
+          UNIV_SRC="$(find "$APK_DIR" -maxdepth 1 -name '*universal*release*.apk' | head -n 1 || true)"
+          AAB_SRC="$(find "$AAB_DIR" -maxdepth 1 -name '*release*.aab' | head -n 1 || true)"
+
+          for var in ARMV7_SRC ARM64_SRC UNIV_SRC AAB_SRC; do
+            if [[ -z "${!var}" || ! -f "${!var}" ]]; then
+              echo "::error::Missing expected release artifact for ${var}."
+              ls -la "$APK_DIR" "$AAB_DIR" || true
+              exit 1
+            fi
+          done
+
+          ARMV7_NAME="NOVA-UI-${VERSION_NAME}-armv7.apk"
+          ARM64_NAME="NOVA-UI-${VERSION_NAME}-arm64.apk"
+          UNIV_NAME="NOVA-UI-${VERSION_NAME}-universal.apk"
+          AAB_NAME="NOVA-UI-${VERSION_NAME}.aab"
+
+          cp "$ARMV7_SRC" "$OUT_DIR/$ARMV7_NAME"
+          cp "$ARM64_SRC" "$OUT_DIR/$ARM64_NAME"
+          cp "$UNIV_SRC" "$OUT_DIR/$UNIV_NAME"
+          cp "$AAB_SRC"  "$OUT_DIR/$AAB_NAME"
+
+          echo "OUT_DIR=$OUT_DIR" >> "$GITHUB_ENV"
+          echo "ARMV7_NAME=$ARMV7_NAME" >> "$GITHUB_OUTPUT"
+          echo "ARM64_NAME=$ARM64_NAME" >> "$GITHUB_OUTPUT"
+          echo "UNIV_NAME=$UNIV_NAME" >> "$GITHUB_OUTPUT"
+          echo "AAB_NAME=$AAB_NAME" >> "$GITHUB_OUTPUT"
+          ls -lh "$OUT_DIR"
+
+      - name: Verify Package Name, Version, Signatures & Extract Fingerprints
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.VERSION_NAME }}
+          VERSION_CODE: ${{ steps.version.outputs.VERSION_CODE }}
+        run: |
+          set -euo pipefail
+          BUILD_TOOLS_DIR="$(ls -d "$ANDROID_SDK_ROOT/build-tools/"* | sort -V | tail -n 1)"
+          APKSIGNER="${BUILD_TOOLS_DIR}/apksigner"
+          AAPT2="${BUILD_TOOLS_DIR}/aapt2"
+
+          SIGNING_INFO="${OUT_DIR}/NOVA-UI-${VERSION_NAME}-signing-info.txt"
+          {
+            echo "NOVA UI Release Signing Verification"
+            echo "===================================="
+            echo "Package: com.novanex.novaui"
+            echo "Version Name: ${VERSION_NAME}"
+            echo "Version Code: ${VERSION_CODE}"
+            echo "Build Timestamp (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo ""
+          } > "$SIGNING_INFO"
+
+          for apk in \
+            "NOVA-UI-${VERSION_NAME}-armv7.apk" \
+            "NOVA-UI-${VERSION_NAME}-arm64.apk" \
+            "NOVA-UI-${VERSION_NAME}-universal.apk"; do
+            APK_PATH="${OUT_DIR}/${apk}"
+
+            BADGING="$("$AAPT2" dump badging "$APK_PATH" | head -n 1)"
+            echo "Badging for $apk: $BADGING"
+            echo "$BADGING" | grep -q "name='com.novanex.novaui'"
+            echo "$BADGING" | grep -q "versionName='${VERSION_NAME}'"
+            echo "$BADGING" | grep -q "versionCode='${VERSION_CODE}'"
+
+            echo "--- ${apk} ---" >> "$SIGNING_INFO"
+            "$APKSIGNER" verify --verbose --print-certs "$APK_PATH" | tee -a "$SIGNING_INFO"
+            echo "" >> "$SIGNING_INFO"
+          done
+
+          echo "--- NOVA-UI-${VERSION_NAME}.aab ---" >> "$SIGNING_INFO"
+          jarsigner -verify -verbose -certs "${OUT_DIR}/NOVA-UI-${VERSION_NAME}.aab" > "${RUNNER_TEMP}/aab-verify.txt"
+          tail -n 15 "${RUNNER_TEMP}/aab-verify.txt" >> "$SIGNING_INFO"
+          grep -q "jar verified" "${RUNNER_TEMP}/aab-verify.txt"
+
+          echo "All APK and AAB signatures and version metadata verified."
+
+      - name: Generate & Verify SHA-1 / SHA-256 / SHA-512 Checksums
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.VERSION_NAME }}
+        run: |
+          set -euo pipefail
+          CHECKSUM_FILE="${OUT_DIR}/NOVA-UI-${VERSION_NAME}-checksums.txt"
+          : > "$CHECKSUM_FILE"
+
+          VERIFY_256="${RUNNER_TEMP}/verify.sha256"
+          : > "$VERIFY_256"
+
+          for file in \
+            "NOVA-UI-${VERSION_NAME}-armv7.apk" \
+            "NOVA-UI-${VERSION_NAME}-arm64.apk" \
+            "NOVA-UI-${VERSION_NAME}-universal.apk" \
+            "NOVA-UI-${VERSION_NAME}.aab"; do
+            FULL="${OUT_DIR}/${file}"
+            S1="$(sha1sum "$FULL" | awk '{print $1}')"
+            S256="$(sha256sum "$FULL" | awk '{print $1}')"
+            S512="$(sha512sum "$FULL" | awk '{print $1}')"
+            {
+              echo "FILE: ${file}"
+              echo "SHA1: ${S1}"
+              echo "SHA256: ${S256}"
+              echo "SHA512: ${S512}"
+              echo ""
+            } >> "$CHECKSUM_FILE"
+            echo "${S256}  ${FULL}" >> "$VERIFY_256"
+          done
+
+          # Independently verify checksums before publishing
+          sha256sum -c "$VERIFY_256"
+          cat "$CHECKSUM_FILE"
+
+      - name: Generate build-info.json
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.VERSION_NAME }}
+          VERSION_CODE: ${{ steps.version.outputs.VERSION_CODE }}
+        run: |
+          set -euo pipefail
+          BUILD_INFO="${OUT_DIR}/NOVA-UI-${VERSION_NAME}-build-info.json"
+          BUILD_TS="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          AGP_VER="$(grep -E '^agp\s*=' gradle/libs.versions.toml | head -n 1 | cut -d'"' -f2 || echo 'unknown')"
+          KOTLIN_VER="$(grep -E '^kotlin\s*=' gradle/libs.versions.toml | head -n 1 | cut -d'"' -f2 || echo 'unknown')"
+
+          cat > "$BUILD_INFO" <<EOF
+          {
+            "app_name": "NOVA UI",
+            "package_name": "com.novanex.novaui",
+            "developer": "NOVANEX",
+            "version_name": "${VERSION_NAME}",
+            "version_code": ${VERSION_CODE},
+            "build_type": "release",
+            "platform": "Android",
+            "minimum_sdk": 26,
+            "target_sdk": 36,
+            "abis": [
+              "armeabi-v7a",
+              "arm64-v8a"
+            ],
+            "artifacts": [
+              "NOVA-UI-${VERSION_NAME}-armv7.apk",
+              "NOVA-UI-${VERSION_NAME}-arm64.apk",
+              "NOVA-UI-${VERSION_NAME}-universal.apk",
+              "NOVA-UI-${VERSION_NAME}.aab"
+            ],
+            "git_commit_sha": "${GITHUB_SHA}",
+            "github_repository": "${GITHUB_REPOSITORY}",
+            "workflow_run_number": ${GITHUB_RUN_NUMBER},
+            "build_timestamp_utc": "${BUILD_TS}",
+            "agp_version": "${AGP_VER}",
+            "kotlin_version": "${KOTLIN_VER}"
+          }
+          EOF
+          cat "$BUILD_INFO"
+
+      - name: Prepare Release Notes
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.VERSION_NAME }}
+          VERSION_CODE: ${{ steps.version.outputs.VERSION_CODE }}
+          CUSTOM_NOTES: ${{ github.event.inputs.release_notes }}
+        run: |
+          set -euo pipefail
+          NOTES_FILE="${RUNNER_TEMP}/release-notes.md"
+          {
+            echo "## NOVA UI v${VERSION_NAME} (Build ${VERSION_CODE})"
+            echo ""
+            echo "**Powered by NOVANEX** — *Beyond the Ordinary.*"
+            echo ""
+            if [[ -n "$CUSTOM_NOTES" ]]; then
+              echo "### Highlights"
+              echo "$CUSTOM_NOTES"
+              echo ""
+            fi
+            echo "### Release Artifacts"
+            echo "| File | Purpose |"
+            echo "|------|---------|"
+            echo "| \`NOVA-UI-${VERSION_NAME}-arm64.apk\` | Recommended for modern 64-bit ARM Android phones |"
+            echo "| \`NOVA-UI-${VERSION_NAME}-armv7.apk\` | For legacy 32-bit ARM Android devices |"
+            echo "| \`NOVA-UI-${VERSION_NAME}-universal.apk\` | Universal installer compatible with both ARM ABIs |"
+            echo "| \`NOVA-UI-${VERSION_NAME}.aab\` | Signed Android App Bundle for Google Play |"
+            echo "| \`NOVA-UI-${VERSION_NAME}-checksums.txt\` | SHA-1, SHA-256, and SHA-512 artifact integrity hashes |"
+            echo "| \`NOVA-UI-${VERSION_NAME}-signing-info.txt\` | Verified APK/AAB certificate fingerprints |"
+            echo "| \`NOVA-UI-${VERSION_NAME}-build-info.json\` | Structured release metadata |"
+            echo ""
+            echo "> **Note:** Artifact checksums verify the exact downloaded file has not been modified. Signing certificate fingerprints identify the developer keystore used to sign every release."
+          } > "$NOTES_FILE"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.RELEASE_TAG }}
+          name: "NOVA UI v${{ steps.version.outputs.VERSION_NAME }}"
+          draft: ${{ github.event.inputs.draft == 'true' }}
+          prerelease: ${{ contains(steps.version.outputs.VERSION_NAME, '-') }}
+          body_path: ${{ runner.temp }}/release-notes.md
+          files: |
+            ${{ env.OUT_DIR }}/NOVA-UI-${{ steps.version.outputs.VERSION_NAME }}-armv7.apk
+            ${{ env.OUT_DIR }}/NOVA-UI-${{ steps.version.outputs.VERSION_NAME }}-arm64.apk
+            ${{ env.OUT_DIR }}/NOVA-UI-${{ steps.version.outputs.VERSION_NAME }}-universal.apk
+            ${{ env.OUT_DIR }}/NOVA-UI-${{ steps.version.outputs.VERSION_NAME }}.aab
+            ${{ env.OUT_DIR }}/NOVA-UI-${{ steps.version.outputs.VERSION_NAME }}-checksums.txt
+            ${{ env.OUT_DIR }}/NOVA-UI-${{ steps.version.outputs.VERSION_NAME }}-build-info.json
+            ${{ env.OUT_DIR }}/NOVA-UI-${{ steps.version.outputs.VERSION_NAME }}-signing-info.txt
+
+      - name: Write Build Summary
+        run: |
+          {
+            echo "## ✅ NOVA UI v${{ steps.version.outputs.VERSION_NAME }} Published"
+            echo ""
+            echo "- **Version Name:** \`${{ steps.version.outputs.VERSION_NAME }}\`"
+            echo "- **Version Code:** \`${{ steps.version.outputs.VERSION_CODE }}\`"
+            echo "- **Release Tag:** \`${{ steps.version.outputs.RELEASE_TAG }}\`"
+            echo "- **Artifacts Verified:** ARMv7 APK, ARM64 APK, Universal APK, AAB, Checksums, Build Info JSON, Signing Info"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Cleanup Temporary Signing Files
+        if: always()
+        run: |
+          rm -f "${RUNNER_TEMP}/novaui-release.jks" "${RUNNER_TEMP}/aab-verify.txt" "${RUNNER_TEMP}/verify.sha256"
+          echo "Temporary signing files removed."

@@ -1,0 +1,1272 @@
+MASTER PROMPT — NOVA UI
+
+Complete Professional Android Launcher + Automated GitHub Build & Release System
+
+You are a senior Android engineer, Kotlin architect, Android system developer, DevOps engineer, GitHub Actions specialist, and professional UI/UX designer.
+
+Your task is to design, develop, test, and deliver a complete production-quality Android Launcher application named NOVA UI, developed by NOVANEX.
+
+This is not a UI prototype. Build a real native Android Launcher with fully functional features, persistent settings, Android integration, and an automated GitHub Actions release pipeline.
+
+The project must be suitable for development through Google AI Studio, GitHub, and Android build environments.
+
+==================================================
+
+1. PROJECT IDENTITY
+   ==================================================
+
+Application Name: NOVA UI
+
+Brand: NOVANEX
+
+Developer: Powered by NOVANEX
+
+Tagline: Beyond the Ordinary.
+
+Application ID: com.novanex.novaui
+
+Namespace: com.novanex.novaui
+
+Platform: Native Android
+
+Programming Language: Kotlin
+
+UI Framework: Jetpack Compose
+
+Architecture: MVVM + Clean Architecture
+
+Minimum SDK: 26
+
+Compile SDK: 36
+
+Target SDK: 36
+
+Java Compatibility: Java 17
+
+Kotlin: Stable compatible version
+
+Gradle: Gradle Kotlin DSL
+
+Android Gradle Plugin: Stable compatible version
+
+Storage: Local-first
+
+Internet: Optional
+
+Primary Design: Original NOVANEX Glass UI
+
+The app must be a real Android HOME application.
+
+Do not create a WebView application.
+
+Do not create a website disguised as an Android application.
+
+Do not use unnecessary backend services.
+
+Do not require Firebase.
+
+Do not require user registration or login.
+
+Do not require paid APIs for basic functionality.
+
+==================================================
+2. ORIGINAL DESIGN PHILOSOPHY
+
+Create an original design language combining:
+
+- iOS-inspired simplicity.
+- Xiaomi HyperOS-inspired fluidity.
+- Premium glassmorphism.
+- Frosted translucent surfaces.
+- Soft shadows.
+- Subtle background blur.
+- Floating panels.
+- Elegant typography.
+- Minimalist layouts.
+- Smooth animations.
+- Spacious visual composition.
+- Adaptive colors.
+
+IMPORTANT:
+
+Do not directly copy iOS, HyperOS, or another commercial launcher.
+
+Create a unique visual identity belonging to NOVANEX.
+
+The UI must look premium, modern, clean, and easy to use.
+
+COLOR SYSTEM:
+
+Glass White: #D9FFFFFF
+
+Glass Dark: #B31A1D24
+
+Frosted Surface: #80FFFFFF
+
+Primary Text: #20232A
+
+Secondary Text: #858B96
+
+Accent: #8B9FC4
+
+Glass Border: #55FFFFFF
+
+Support three appearance modes:
+
+1. Light Glass
+2. Dark AMOLED Glass
+3. Automatic Adaptive Theme
+
+Customization:
+
+- Glass Transparency
+- Blur Intensity
+- Surface Opacity
+- Corner Radius
+- Accent Color
+- Background Dim
+- Border Intensity
+- Shadow Intensity
+
+Use supported Compose blur APIs and Android RenderEffect where appropriate.
+
+Provide graceful fallbacks for older Android versions.
+
+Do not sacrifice readability or performance for visual effects.
+
+==================================================
+3. HOME SCREEN
+
+Build a complete customizable home screen.
+
+Main components:
+
+- Large elegant digital clock.
+- Date and day information.
+- Weather widget.
+- Battery information.
+- Smart information widgets.
+- Customizable application grid.
+- Floating glass dock.
+- Wallpaper background.
+- Multiple home screen pages.
+- Smooth page transitions.
+
+Functional features:
+
+- Add application shortcuts.
+- Remove shortcuts.
+- Drag and drop application icons.
+- Rearrange application icons.
+- Create application folders.
+- Rename folders.
+- Delete folders.
+- Manage multiple home screen pages.
+- Customize grid dimensions.
+- Customize icon sizes.
+- Customize labels.
+- Customize dock icon count.
+- Add supported Android widgets.
+- Resize supported widgets.
+- Persist all configurations.
+
+Suggested grid configurations:
+
+4x5
+4x6
+5x5
+5x6
+
+Allow users to customize their home screen without restarting the application.
+
+==================================================
+4. APP DRAWER
+
+Create a premium glass-style application drawer.
+
+Features:
+
+- Swipe-up opening gesture.
+- Application search.
+- Alphabetical sorting.
+- Recently installed applications.
+- Frequently used applications.
+- Application categories.
+- Hidden application management.
+- Long-press application menu.
+- Application information shortcut.
+- Application uninstall shortcut where supported.
+- Application icon customization.
+- Application launch support.
+
+Use Android PackageManager.
+
+Implement correct Android package visibility declarations.
+
+Discover installed applications using supported Android APIs.
+
+Support applications with launchable activities.
+
+Safely handle applications without launchable activities.
+
+Do not display fake applications.
+
+Do not create dummy application entries.
+
+==================================================
+5. SMART GLASS CONTROL PANEL
+
+Create an original translucent control panel.
+
+Include:
+
+- Wi-Fi settings shortcut.
+- Bluetooth settings shortcut.
+- Airplane mode shortcut.
+- Brightness slider.
+- Volume shortcut.
+- Dark mode shortcut.
+- Battery information.
+- Android Settings shortcut.
+
+Respect Android permissions and system restrictions.
+
+Use supported Android settings panels and intents when direct modification is restricted.
+
+Do not pretend restricted system controls are fully functional.
+
+==================================================
+6. CUSTOMIZATION CENTER
+
+Build a complete customization interface.
+
+APPEARANCE:
+
+- Light Glass.
+- Dark AMOLED Glass.
+- Adaptive Theme.
+- Accent Color.
+- Wallpaper.
+- Glass Transparency.
+- Blur Intensity.
+- Corner Radius.
+- Typography settings.
+
+HOME SCREEN:
+
+- Grid Size.
+- Icon Size.
+- Icon Labels.
+- Dock Customization.
+- Page Management.
+- Widget Settings.
+
+APP DRAWER:
+
+- Sorting.
+- Categories.
+- Search.
+- Hidden Applications.
+
+GESTURES:
+
+- Double Tap.
+- Swipe Up.
+- Swipe Down.
+- Pinch.
+- Long Press.
+
+ANIMATIONS:
+
+- App Opening Animation.
+- Page Transition.
+- Drawer Animation.
+- Animation Speed.
+
+BACKUP:
+
+- Export Configuration.
+- Import Configuration.
+- Reset Launcher.
+- Restore Previous Configuration.
+
+All settings must actually work and persist after restarting the application.
+
+==================================================
+7. ANDROID WIDGET SYSTEM
+
+Implement real Android widget support.
+
+Use:
+
+- AppWidgetManager.
+- AppWidgetHost.
+- AppWidgetProviderInfo.
+- AppWidgetHostView.
+
+Features:
+
+- Add supported Android widgets.
+- Remove widgets.
+- Resize widgets where supported.
+- Reposition widgets.
+- Configure widget settings.
+- Persist widget placement.
+- Restore widget configurations.
+
+Support clock, calendar, weather, and music information widgets.
+
+For weather:
+
+Provide an optional provider integration or manual location configuration.
+
+Do not require a paid API.
+
+Handle unavailable weather information gracefully.
+
+Do not confuse custom launcher widgets with actual third-party Android App Widgets.
+
+==================================================
+8. GESTURE SYSTEM
+
+Implement reliable gesture recognition.
+
+Default gestures:
+
+Swipe Up:
+Open App Drawer.
+
+Swipe Down:
+Open configurable search or notification shade shortcut.
+
+Double Tap:
+Configurable action.
+
+Long Press:
+Enter Home Screen Edit Mode.
+
+Pinch:
+Open Home Screen Overview.
+
+Horizontal Swipe:
+Switch Home Screen Pages.
+
+Allow gesture customization.
+
+Avoid conflicts with Android system navigation gestures.
+
+Use proper touch handling and gesture priority.
+
+==================================================
+9. WALLPAPER ENGINE
+
+Implement:
+
+- Built-in wallpaper gallery.
+- User-selected wallpapers.
+- Wallpaper preview.
+- Home screen wallpaper support.
+- Wallpaper blur.
+- Adaptive accent colors.
+- Wallpaper persistence.
+- Wallpaper cropping.
+- Wallpaper scaling.
+
+Use Android WallpaperManager and supported APIs.
+
+Provide a clean wallpaper selection interface.
+
+==================================================
+10. TECHNICAL ARCHITECTURE
+
+Use modular Kotlin code.
+
+Suggested structure:
+
+NOVA-UI/
+|
+|-- app/
+|   |-- build.gradle.kts
+|   |-- proguard-rules.pro
+|   |-- src/
+|       |-- main/
+|       |   |-- AndroidManifest.xml
+|       |   |-- java/com/novanex/novaui/
+|       |       |-- MainActivity.kt
+|       |       |-- LauncherApplication.kt
+|       |       |
+|       |       |-- core/
+|       |       |   |-- design/
+|       |       |   |-- theme/
+|       |       |   |-- navigation/
+|       |       |   |-- permissions/
+|       |       |   |-- utilities/
+|       |       |
+|       |       |-- launcher/
+|       |       |   |-- home/
+|       |       |   |-- drawer/
+|       |       |   |-- dock/
+|       |       |   |-- gestures/
+|       |       |   |-- folders/
+|       |       |
+|       |       |-- widgets/
+|       |       |   |-- clock/
+|       |       |   |-- weather/
+|       |       |   |-- calendar/
+|       |       |   |-- androidwidgets/
+|       |       |
+|       |       |-- customization/
+|       |       |   |-- appearance/
+|       |       |   |-- icons/
+|       |       |   |-- wallpaper/
+|       |       |   |-- animations/
+|       |       |
+|       |       |-- controlpanel/
+|       |       |-- settings/
+|       |       |-- backup/
+|       |       |
+|       |       |-- data/
+|       |       |   |-- database/
+|       |       |   |-- datastore/
+|       |       |   |-- repositories/
+|       |       |
+|       |       |-- domain/
+|       |       |   |-- models/
+|       |       |   |-- usecases/
+|       |       |   |-- interfaces/
+|       |       |
+|       |       |-- services/
+|       |
+|       |-- res/
+|
+|-- gradle/
+|-- build.gradle.kts
+|-- settings.gradle.kts
+|-- gradle.properties
+|-- gradlew
+|-- gradlew.bat
+|
+|-- .github/
+|   |-- workflows/
+|       |-- android-release.yml
+|
+|-- README.md
+|-- CHANGELOG.md
+|-- LICENSE
+
+Use:
+
+- Kotlin Coroutines.
+- StateFlow.
+- Jetpack Compose.
+- Room.
+- DataStore.
+- WorkManager where appropriate.
+- Android PackageManager.
+- AppWidgetManager.
+- WallpaperManager.
+
+Keep dependencies stable and compatible.
+
+Avoid unnecessary dependencies.
+
+==================================================
+11. REAL ANDROID LAUNCHER REQUIREMENTS
+
+Implement the correct Android HOME intent filter.
+
+The application must:
+
+- Appear in Android default Home application selection.
+- Allow users to select NOVA UI as the default launcher.
+- Display installed applications.
+- Launch applications correctly.
+- Restore saved home screen configurations.
+- Handle device restarts.
+- Handle missing applications.
+- Handle deleted shortcuts.
+- Work on Android 8 through Android 16 and later compatible versions.
+
+Implement the appropriate MAIN, HOME, and DEFAULT intent categories.
+
+Implement correct PackageManager queries and package visibility declarations.
+
+Do not require root access.
+
+Do not request unnecessary permissions.
+
+Handle Android version differences correctly.
+
+==================================================
+12. VERSION MANAGEMENT SYSTEM
+
+IMPORTANT: VERSION INFORMATION MUST BE CONFIGURABLE THROUGH GITHUB ACTIONS.
+
+The version used for official release builds must come from GitHub Actions inputs or Git tags.
+
+Do not hardcode official release versions into the application source code.
+
+Implement Gradle project property support.
+
+Required Gradle properties:
+
+VERSION_NAME
+VERSION_CODE
+
+Example:
+
+./gradlew assembleRelease -PVERSION_NAME=1.0.0 -PVERSION_CODE=1
+
+./gradlew bundleRelease -PVERSION_NAME=1.0.0 -PVERSION_CODE=1
+
+Gradle configuration must read these properties.
+
+Example behavior:
+
+If GitHub Actions supplies VERSION_NAME and VERSION_CODE, use those values.
+
+For local development, use safe development fallback values.
+
+For official release builds, fail if version inputs are missing or invalid.
+
+Version validation:
+
+VERSION_NAME must be a valid non-empty version string.
+
+VERSION_CODE must be a positive integer.
+
+VERSION_CODE must increase for every official release.
+
+Do not silently reuse an old version code.
+
+Ensure all APK and AAB outputs use exactly the same version name and version code.
+
+The application must display its actual build version in About NOVA UI.
+
+GitHub Actions must support manual version inputs.
+
+Also support release tag versioning.
+
+Example release tags:
+
+v1.0.0
+v1.0.1
+v1.1.0
+v2.0.0
+
+When building from a version tag, extract VERSION_NAME from the tag.
+
+Allow VERSION_CODE to be supplied through workflow input or another deterministic release configuration.
+
+==================================================
+13. ANDROID ABI BUILD SYSTEM
+
+CRITICAL REQUIREMENT:
+
+The GitHub Actions workflow must generate THREE separate APK variants and ONE Android App Bundle.
+
+Required outputs:
+
+1. 32-bit ARM APK
+2. 64-bit ARM APK
+3. Universal APK
+4. AAB
+
+ABI CONFIGURATION:
+
+armeabi-v7a = 32-bit ARM.
+
+arm64-v8a = 64-bit ARM.
+
+Universal APK = Both supported ARM architectures.
+
+Configure Gradle ABI splits properly.
+
+Example configuration:
+
+android {
+splits {
+abi {
+isEnable = true
+reset()
+include("armeabi-v7a", "arm64-v8a")
+isUniversalApk = true
+}
+}
+}
+
+IMPORTANT:
+
+Adapt the configuration to the actual Android Gradle Plugin version and Kotlin DSL syntax.
+
+Do not blindly paste incompatible Gradle code.
+
+Ensure ABI split generation is enabled for the release APK task.
+
+Ensure universal APK contains both armeabi-v7a and arm64-v8a when native libraries are present.
+
+If the project has no native libraries, explain that the APKs may contain identical architecture-independent application code, while still providing the requested installable distribution variants where technically appropriate.
+
+Do not unnecessarily add native dependencies.
+
+AAB REQUIREMENTS:
+
+Generate a single signed Android App Bundle using bundleRelease.
+
+The AAB is not a separate ABI-specific bundle.
+
+Google Play will generate device-specific APKs from the AAB.
+
+Do not create three fake AAB variants.
+
+==================================================
+14. REQUIRED RELEASE FILES
+
+Every successful official GitHub release must contain these files:
+
+NOVA-UI-1.0.0-armv7.apk
+
+NOVA-UI-1.0.0-arm64.apk
+
+NOVA-UI-1.0.0-universal.apk
+
+NOVA-UI-1.0.0.aab
+
+NOVA-UI-1.0.0-checksums.txt
+
+NOVA-UI-1.0.0-build-info.json
+
+NOVA-UI-1.0.0-signing-info.txt
+
+The filenames must automatically use the actual version.
+
+Never hardcode 1.0.0 in the release workflow.
+
+Use the VERSION_NAME supplied by GitHub Actions.
+
+Do not upload intermediate APK files.
+
+Do not upload unsigned APK files as official release artifacts.
+
+Do not upload debug builds as production releases.
+
+==================================================
+15. APK AND AAB SIGNING
+
+Implement secure Android release signing.
+
+Use GitHub Actions Secrets.
+
+Required secrets:
+
+KEYSTORE_BASE64
+
+KEYSTORE_PASSWORD
+
+KEY_ALIAS
+
+KEY_PASSWORD
+
+The workflow must:
+
+1. Decode the Base64 keystore secret.
+2. Store it temporarily in the runner.
+3. Configure Gradle release signing.
+4. Sign all APK outputs.
+5. Sign the AAB.
+6. Verify signatures.
+7. Generate signing certificate fingerprints.
+8. Remove temporary signing files after the build.
+
+Never commit:
+
+- Keystore files.
+- Signing passwords.
+- Private keys.
+- GitHub tokens.
+- Sensitive secrets.
+
+Add signing files to .gitignore.
+
+IMPORTANT:
+
+Use the same release keystore and key alias for all future versions.
+
+Do not generate a new signing key for each release.
+
+If required signing secrets are missing, fail the official production release workflow with a clear error message.
+
+Never silently replace production signing with debug signing.
+
+Use apksigner to verify APK signatures.
+
+Use jarsigner or an equivalent Android bundle verification method to verify the AAB signature.
+
+==================================================
+16. CHECKSUM AND HASH GENERATION
+
+Generate checksum files for every final release artifact.
+
+Required algorithms:
+
+SHA-1
+
+SHA-256
+
+SHA-512
+
+Generate checksums for:
+
+- ARMv7 APK
+- ARM64 APK
+- Universal APK
+- AAB
+
+Use standard Linux tools such as:
+
+sha1sum
+
+sha256sum
+
+sha512sum
+
+The checksum file must include:
+
+Filename
+SHA-1
+SHA-256
+SHA-512
+
+Example format:
+
+FILE: NOVA-UI-1.0.0-universal.apk
+
+SHA1: [actual generated hash]
+
+SHA256: [actual generated hash]
+
+SHA512: [actual generated hash]
+
+All hash values must be calculated from the final signed release files.
+
+Do not create fake hashes.
+
+Do not use placeholder checksum values in official releases.
+
+Also generate signing certificate SHA-1 and SHA-256 fingerprints.
+
+Explain the difference between:
+
+1. Artifact checksums.
+2. Signing certificate fingerprints.
+
+Include both in the release documentation.
+
+The workflow must independently verify the generated checksum files before uploading.
+
+==================================================
+17. BUILD INFORMATION JSON
+
+Generate a build information file automatically.
+
+Example structure:
+
+{
+"app_name": "NOVA UI",
+"package_name": "com.novanex.novaui",
+"developer": "NOVANEX",
+"version_name": "1.0.0",
+"version_code": 1,
+"build_type": "release",
+"platform": "Android",
+"minimum_sdk": 26,
+"target_sdk": 36,
+"abis": [
+"armeabi-v7a",
+"arm64-v8a"
+],
+"artifacts": [
+"NOVA-UI-1.0.0-armv7.apk",
+"NOVA-UI-1.0.0-arm64.apk",
+"NOVA-UI-1.0.0-universal.apk",
+"NOVA-UI-1.0.0.aab"
+]
+}
+
+Generate the JSON dynamically.
+
+Use actual build version information.
+
+Do not hardcode release-specific version values.
+
+Optionally include:
+
+- Git commit SHA.
+- GitHub repository.
+- Build timestamp in UTC.
+- Workflow run number.
+- Android Gradle Plugin version.
+- Kotlin version.
+
+==================================================
+18. GITHUB ACTIONS AUTOMATION
+
+Create a complete workflow file:
+
+.github/workflows/android-release.yml
+
+The workflow must automatically build and publish NOVA UI releases.
+
+SUPPORT TWO TRIGGERS:
+
+A. Automatic release tag:
+
+Push a version tag such as:
+
+v1.0.0
+
+B. Manual GitHub Actions workflow_dispatch:
+
+Allow users to manually enter:
+
+VERSION_NAME
+
+VERSION_CODE
+
+Optional release notes.
+
+Allow a draft release option if practical.
+
+WORKFLOW REQUIREMENTS:
+
+1. Checkout repository.
+2. Set up Java 17.
+3. Set up Android SDK.
+4. Configure Gradle.
+5. Validate version information.
+6. Configure secure release signing.
+7. Run unit tests.
+8. Run Android lint checks.
+9. Build release ABI split APKs.
+10. Build universal APK.
+11. Build release AAB.
+12. Locate generated artifacts.
+13. Validate that exactly three requested APK variants exist.
+14. Validate that the AAB exists.
+15. Validate package name and version information.
+16. Verify APK signatures.
+17. Verify AAB signature.
+18. Extract signing certificate fingerprints.
+19. Generate SHA-1 checksums.
+20. Generate SHA-256 checksums.
+21. Generate SHA-512 checksums.
+22. Generate build-info.json.
+23. Generate signing-info.txt.
+24. Generate release checksums.
+25. Validate all generated files.
+26. Create GitHub Release.
+27. Upload all final release artifacts.
+28. Generate release notes.
+29. Mark the release as published when the release is ready.
+30. Provide a build summary.
+
+GITHUB RELEASE:
+
+Every official release must include all four installable/distribution artifacts:
+
+- ARMv7 APK.
+- ARM64 APK.
+- Universal APK.
+- AAB.
+
+It must also include:
+
+- Checksums.
+- Build information.
+- Signing information.
+
+Do not leave artifacts only in GitHub Actions temporary workflow storage.
+
+Upload the actual files to the GitHub Release assets.
+
+If a release already exists, handle updates safely.
+
+Do not create duplicate releases for the same tag.
+
+Use a release action that supports uploading multiple assets.
+
+If using a third-party GitHub Action, pin it to a stable version or commit SHA.
+
+Use the built-in GITHUB_TOKEN with minimum required permissions.
+
+Example permissions:
+
+contents: write
+
+Do not expose secrets in workflow logs.
+
+Do not print private signing passwords.
+
+Do not upload the keystore.
+
+Do not commit generated APK or AAB files back to the source repository.
+
+Use GitHub Release assets as the official distribution location.
+
+==================================================
+19. GRADLE RELEASE CONFIGURATION
+
+Implement all Gradle configuration correctly.
+
+Root build.gradle.kts:
+
+Configure compatible plugins.
+
+Settings.gradle.kts:
+
+Configure Google and Maven Central repositories.
+
+App build.gradle.kts:
+
+Configure:
+
+- Namespace.
+- Application ID.
+- Compile SDK.
+- Minimum SDK.
+- Target SDK.
+- Kotlin.
+- Compose.
+- ABI splits.
+- Release signing.
+- Version properties.
+- Build types.
+- ProGuard rules.
+- Required dependencies.
+
+Use the VERSION_NAME and VERSION_CODE properties supplied by GitHub Actions.
+
+For local development, provide fallback values.
+
+Ensure ABI split outputs are generated correctly.
+
+Do not assume that configuring abiFilters alone creates three separate APKs.
+
+Use the appropriate ABI split configuration and verify the actual output files.
+
+If native libraries are introduced in future, ensure all requested ABI outputs are compatible with those libraries.
+
+Do not break universal APK generation.
+
+==================================================
+20. PERFORMANCE OPTIMIZATION
+
+Optimize the launcher for real Android devices.
+
+Requirements:
+
+- Fast application startup.
+- Smooth scrolling.
+- Low memory usage.
+- Efficient image loading.
+- Efficient recomposition.
+- Minimal background processing.
+- Avoid unnecessary services.
+- Avoid excessive blur rendering.
+- Handle low-memory situations.
+- Avoid unnecessary network requests.
+- Efficient app discovery and caching.
+
+Test on ARM64 and 32-bit ARM environments where available.
+
+==================================================
+21. SECURITY AND PRIVACY
+
+The launcher must be local-first.
+
+Requirements:
+
+- No mandatory account.
+- No mandatory login.
+- No analytics tracking by default.
+- No unnecessary data collection.
+- No hidden data transmission.
+- No cloud dependency for basic functionality.
+- No unnecessary permissions.
+- No root access requirement.
+
+Protect user settings and local backup data.
+
+Do not store passwords or secrets in ordinary preferences.
+
+==================================================
+22. TESTING REQUIREMENTS
+
+Test the following:
+
+ANDROID LAUNCHER:
+
+- Default launcher selection.
+- Installed app discovery.
+- App launching.
+- Home screen drag and drop.
+- Folder creation.
+- Widget installation.
+- Widget resizing.
+- Theme switching.
+- Wallpaper changes.
+- Gesture recognition.
+- Configuration persistence.
+- Device restart recovery.
+- Android permission handling.
+- Light and dark themes.
+
+BUILD SYSTEM:
+
+- Gradle configuration.
+- Version name injection.
+- Version code injection.
+- ARMv7 APK generation.
+- ARM64 APK generation.
+- Universal APK generation.
+- AAB generation.
+- Release signing.
+- APK signature verification.
+- AAB signature verification.
+- SHA-1 generation.
+- SHA-256 generation.
+- SHA-512 generation.
+- Build information JSON.
+- GitHub Release creation.
+- Release asset uploads.
+
+Fix all compilation errors and runtime crashes.
+
+Do not claim that a test passed unless it was actually executed.
+
+==================================================
+23. DEVELOPMENT RULES
+
+Build a real application, not a UI prototype.
+
+Do not create nonfunctional buttons.
+
+Do not use placeholder interactions for essential features.
+
+Do not omit important source files.
+
+Do not provide pseudocode instead of implementation.
+
+Use stable compatible dependencies.
+
+Keep the architecture modular.
+
+Respect Android API restrictions.
+
+If a feature is restricted by Android, provide the closest legitimate supported implementation.
+
+Do not sacrifice application stability for visual effects.
+
+Do not invent build success.
+
+Do not create fake APK or AAB files.
+
+Do not generate fake checksums.
+
+Do not use debug signing for official production releases.
+
+Do not omit any required GitHub Release artifact.
+
+==================================================
+24. README AND DOCUMENTATION
+
+Generate a professional README.md.
+
+Include:
+
+- NOVA UI introduction.
+- Screenshots section.
+- Main features.
+- Design philosophy.
+- Technical architecture.
+- Supported Android versions.
+- Build instructions.
+- GitHub Actions instructions.
+- Release instructions.
+- ABI explanation.
+- Signing setup.
+- Checksum verification.
+- Version management.
+- Troubleshooting.
+
+Include instructions for creating a release keystore.
+
+Explain how to convert the keystore into Base64.
+
+Explain how to configure GitHub repository secrets.
+
+Explain how to manually trigger GitHub Actions.
+
+Explain how to create a version tag.
+
+Explain how to download the correct APK.
+
+Explain the difference between ARMv7, ARM64, Universal APK, and AAB.
+
+Provide commands to verify checksums on Linux and Termux.
+
+Generate a CHANGELOG.md.
+
+==================================================
+25. FINAL DELIVERY
+
+Generate the complete buildable project.
+
+Required deliverables:
+
+1. Complete Kotlin source code.
+2. Complete Jetpack Compose UI.
+3. AndroidManifest.xml.
+4. Root Gradle configuration.
+5. App Gradle configuration.
+6. Gradle wrapper.
+7. ProGuard rules.
+8. Required Android resources.
+9. NOVA UI application icon.
+10. NOVA UI branding.
+11. Local persistence.
+12. Functional launcher implementation.
+13. Real Android widget support.
+14. Customization center.
+15. Backup and restore.
+16. README.md.
+17. CHANGELOG.md.
+18. .gitignore.
+19. GitHub Actions workflow.
+20. Automated ABI APK build.
+21. Automated universal APK build.
+22. Automated AAB build.
+23. Secure release signing.
+24. SHA-1 checksum generation.
+25. SHA-256 checksum generation.
+26. SHA-512 checksum generation.
+27. Signing certificate fingerprints.
+28. Build information JSON.
+29. Automatic GitHub Release creation.
+30. Automatic Release asset uploading.
+31. Testing instructions.
+
+==================================================
+26. FINAL PROJECT PRIORITIES
+
+FIRST PRIORITY:
+
+A stable, real, fully functional Android Launcher.
+
+SECOND PRIORITY:
+
+Beautiful original NOVANEX Glass UI.
+
+THIRD PRIORITY:
+
+Complete customization and widget support.
+
+FOURTH PRIORITY:
+
+Advanced gestures and animations.
+
+FIFTH PRIORITY:
+
+Reliable GitHub Actions automation.
+
+SIXTH PRIORITY:
+
+Secure signing, version management, checksums, and automatic release publishing.
+
+==================================================
+27. FINAL ACCEPTANCE CRITERIA
+
+The project is not complete until all the following requirements are satisfied.
+
+A. APPLICATION
+
+- NOVA UI installs successfully.
+- NOVA UI can be selected as the default Android launcher.
+- Installed applications are discovered.
+- Application icons launch the correct applications.
+- Home screen customization works.
+- Glass themes work.
+- Settings persist after restart.
+- No critical runtime crashes.
+
+B. GITHUB BUILD
+
+A successful official GitHub Actions release must produce:
+
+1. NOVA-UI-VERSION-armv7.apk
+2. NOVA-UI-VERSION-arm64.apk
+3. NOVA-UI-VERSION-universal.apk
+4. NOVA-UI-VERSION.aab
+
+C. SECURITY
+
+- Release artifacts are signed.
+- All APK signatures are verified.
+- AAB signature is verified.
+- Signing certificate fingerprints are generated.
+- SHA-1 checksums exist.
+- SHA-256 checksums exist.
+- SHA-512 checksums exist.
+- Private signing credentials are never exposed.
+
+D. RELEASE
+
+All required APK and AAB files must be uploaded to the official GitHub Release.
+
+The release must also contain:
+
+- Checksums file.
+- Build information JSON.
+- Signing information.
+- Release notes.
+
+No missing artifacts.
+
+No fake files.
+
+No fake checksums.
+
+No silent signing fallback.
+
+E. REPRODUCIBILITY
+
+A future release must be possible by supplying a new VERSION_NAME and VERSION_CODE through GitHub Actions or a version tag.
+
+The same production signing keystore must be reused.
+
+The release process must not require manually building APK files on a computer.
+
+==================================================
+FINAL BRANDING
+
+Application Name:
+
+NOVA UI
+
+Developer:
+
+Powered by NOVANEX
+
+Tagline:
+
+Beyond the Ordinary.
+
+Create a beautiful, original, lightweight, professional Android Launcher with a premium glass design and a reliable automated Android release system.
+
+Deliver a complete working source-code repository, not just a design or explanation.
+
+Implement, validate, and document every requirement above.
+
+If the entire project cannot be generated in one response, divide implementation into clearly defined stages, preserve all requirements, and continue until the complete buildable repository is delivered.
+
+Never silently skip any requirement.

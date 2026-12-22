@@ -1,0 +1,6 @@
+{
+  "name": "NOVA UI",
+  "description": "NOVANEX Glass Android Launcher with customizable home screen, smart control panel, real AppWidget support, gestures, and local-first persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

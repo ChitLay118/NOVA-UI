@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">NOVA UI</string>
+    <string name="brand_developer">Powered by NOVANEX</string>
+    <string name="brand_tagline">Beyond the Ordinary.</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_app_drawer">Open app drawer</string>
+    <string name="cd_control_panel">Open smart glass control panel</string>
+    <string name="cd_settings">Open customization center</string>
+    <string name="cd_search">Search applications</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_add">Add</string>
+    <string name="cd_delete">Delete</string>
+    <string name="cd_edit">Edit</string>
+    <string name="cd_folder">App folder</string>
+    <string name="cd_widget">Widget</string>
+    <string name="cd_wallpaper">Wallpaper</string>
+    <string name="cd_battery">Battery status</string>
+    <string name="cd_weather">Weather information</string>
+    <string name="cd_clear_search">Clear search</string>
+
+    <!-- Home Screen -->
+    <string name="home_edit_mode">Edit Home</string>
+    <string name="home_done">Done</string>
+    <string name="home_add_page">Add Page</string>
+    <string name="home_add_widget">Add Widget</string>
+    <string name="home_create_folder">New Folder</string>
+    <string name="home_wallpapers">Wallpapers</string>
+    <string name="home_set_default">Set Default Launcher</string>
+    <string name="home_empty_hint">Long press or open the app drawer to pin apps here</string>
+
+    <!-- App Drawer -->
+    <string name="drawer_search_hint">Search apps...</string>
+    <string name="drawer_all_apps">All</string>
+    <string name="drawer_recent">Recent</string>
+    <string name="drawer_frequent">Frequent</string>
+    <string name="drawer_hidden">Hidden</string>
+    <string name="drawer_empty">No matching apps found</string>
+    <string name="drawer_unhide">Unhide</string>
+    <string name="drawer_hide">Hide App</string>
+    <string name="drawer_pin_home">Add to Home</string>
+    <string name="drawer_pin_dock">Pin to Dock</string>
+    <string name="drawer_app_info">App Info</string>
+    <string name="drawer_uninstall">Uninstall</string>
+    <string name="drawer_add_folder">Add to Folder</string>
+
+    <!-- Control Panel -->
+    <string name="cp_title">Control Center</string>
+    <string name="cp_wifi">Wi-Fi</string>
+    <string name="cp_bluetooth">Bluetooth</string>
+    <string name="cp_airplane">Airplane</string>
+    <string name="cp_dark_mode">Theme</string>
+    <string name="cp_brightness">Brightness</string>
+    <string name="cp_volume">Volume</string>
+    <string name="cp_settings">System Settings</string>
+    <string name="cp_battery">Battery</string>
+    <string name="cp_note_restricted">System controls open Android Settings panels where direct toggle access is restricted.</string>
+
+    <!-- Customization Center -->
+    <string name="custom_title">Customization</string>
+    <string name="custom_appearance">Appearance</string>
+    <string name="custom_home">Home Screen</string>
+    <string name="custom_drawer">App Drawer</string>
+    <string name="custom_gestures">Gestures</string>
+    <string name="custom_animations">Animations</string>
+    <string name="custom_widgets">Widgets</string>
+    <string name="custom_backup">Backup &amp; Restore</string>
+    <string name="custom_about">About NOVA UI</string>
+
+    <!-- Widgets -->
+    <string name="widget_picker_title">Android &amp; Smart Widgets</string>
+    <string name="widget_weather_manual">Manual Weather Location</string>
+    <string name="widget_weather_offline">Offline / Ready</string>
+
+    <!-- Backup -->
+    <string name="backup_export">Export Configuration</string>
+    <string name="backup_import">Import Configuration</string>
+    <string name="backup_restore_prev">Restore Previous Snapshot</string>
+    <string name="backup_reset">Reset Launcher</string>
+</resources>

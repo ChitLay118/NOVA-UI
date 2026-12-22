@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nova_glass_white">#D9FFFFFF</color>
+    <color name="nova_glass_dark">#B31A1D24</color>
+    <color name="nova_frosted_surface">#80FFFFFF</color>
+    <color name="nova_text_primary">#FF20232A</color>
+    <color name="nova_text_secondary">#FF858B96</color>
+    <color name="nova_accent">#FF8B9FC4</color>
+    <color name="nova_glass_border">#55FFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
