@@ -36,6 +36,7 @@ import com.novanex.novaui.domain.models.ControlTileSize
 import com.novanex.novaui.domain.models.ControlTileType
 import com.novanex.novaui.domain.models.GlassConfig
 import com.novanex.novaui.domain.models.StatusBarConfig
+import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
@@ -145,7 +146,7 @@ fun StatusBarSettingsSection(
 
             GlassSliderRow(
                 title = "Gesture Animation Speed",
-                valueLabel = "${String.format("%.1fx", config.gestureAnimationSpeed)}",
+                valueLabel = String.format(Locale.US, "%.1fx", config.gestureAnimationSpeed),
                 value = config.gestureAnimationSpeed,
                 valueRange = 0.5f..1.8f
             ) { v -> onUpdateStatusBar { it.copy(gestureAnimationSpeed = v) } }

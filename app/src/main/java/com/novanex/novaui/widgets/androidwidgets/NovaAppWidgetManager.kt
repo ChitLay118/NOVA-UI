@@ -47,7 +47,7 @@ class NovaAppWidgetManager(private val context: Context) {
         val pm = context.packageManager
         return runCatching {
             manager.installedProviders.map { info ->
-                val label = runCatching { info.loadLabel(pm)?.toString() }.getOrNull()
+                val label = runCatching { info.loadLabel(pm) }.getOrNull()
                     ?.takeIf { it.isNotBlank() } ?: info.provider.className.substringAfterLast('.')
                 AvailableWidgetProvider(
                     providerPackage = info.provider.packageName,

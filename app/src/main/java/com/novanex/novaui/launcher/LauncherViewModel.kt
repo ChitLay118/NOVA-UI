@@ -475,7 +475,7 @@ class LauncherViewModel(
     }
 
     fun onAndroidWidgetBound(appWidgetId: Int, info: AppWidgetProviderInfo) {
-        val label = runCatching { info.loadLabel(appContext.packageManager)?.toString() }.getOrNull()
+        val label = runCatching { info.loadLabel(appContext.packageManager) }.getOrNull()
             ?: info.provider.className.substringAfterLast('.')
         val colSpan = (info.minWidth / 76).coerceIn(2, 4)
         val rowSpan = (info.minHeight / 76).coerceIn(1, 3)

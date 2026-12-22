@@ -48,7 +48,7 @@ class AppDiscoveryService(private val context: Context) {
             // Skip listing NOVA UI itself inside its own app drawer
             if (pkg == selfPackage) return@mapNotNull null
 
-            val label = runCatching { info.loadLabel(pm)?.toString() }.getOrNull()
+            val label = runCatching { info.loadLabel(pm).toString() }.getOrNull()
                 ?.takeIf { it.isNotBlank() } ?: pkg
             val appInfo = runCatching { getApplicationInfoCompat(pkg) }.getOrNull()
             val installTime = runCatching { getPackageInstallTime(pkg) }.getOrDefault(0L)

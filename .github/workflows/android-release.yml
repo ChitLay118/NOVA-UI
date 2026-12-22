@@ -144,6 +144,17 @@ jobs:
             -PVERSION_CODE="${{ steps.version.outputs.VERSION_CODE }}" \
             --stacktrace
 
+      - name: Upload Unit Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-reports-${{ steps.version.outputs.VERSION_NAME || github.run_number }}
+          path: |
+            app/build/reports/tests/testDebugUnitTest/
+            app/build/test-results/testDebugUnitTest/
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Run Android Lint
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -155,6 +166,18 @@ jobs:
             -PVERSION_CODE="${{ steps.version.outputs.VERSION_CODE }}" \
             -POFFICIAL_RELEASE=true \
             --continue || echo "::warning::Lint reported findings; inspect lint report artifacts."
+
+      - name: Upload Lint Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-reports-${{ steps.version.outputs.VERSION_NAME || github.run_number }}
+          path: |
+            app/build/reports/lint-results-release.html
+            app/build/reports/lint-results-release.xml
+            app/build/reports/lint-results-release.txt
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Build Signed Release ABI Split APKs & Universal APK
         env:
@@ -231,7 +254,12 @@ jobs:
           VERSION_CODE: ${{ steps.version.outputs.VERSION_CODE }}
         run: |
           set -euo pipefail
-          BUILD_TOOLS_DIR="$(ls -d "$ANDROID_SDK_ROOT/build-tools/"* | sort -V | tail -n 1)"
+          SDK_DIR="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          if [[ -z "$SDK_DIR" ]]; then
+            echo "::error::Neither ANDROID_SDK_ROOT nor ANDROID_HOME is set."
+            exit 1
+          fi
+          BUILD_TOOLS_DIR="$(ls -d "$SDK_DIR/build-tools/"* | sort -V | tail -n 1)"
           APKSIGNER="${BUILD_TOOLS_DIR}/apksigner"
           AAPT2="${BUILD_TOOLS_DIR}/aapt2"
 

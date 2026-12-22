@@ -302,12 +302,8 @@ class NovaSystemStatusRepository(private val context: Context) {
             return ""
         }
         return runCatching {
+            val type = tm.dataNetworkType
             @Suppress("DEPRECATION")
-            val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                tm.dataNetworkType
-            } else {
-                tm.networkType
-            }
             when (type) {
                 TelephonyManager.NETWORK_TYPE_NR -> "5G"
                 TelephonyManager.NETWORK_TYPE_LTE -> "4G"

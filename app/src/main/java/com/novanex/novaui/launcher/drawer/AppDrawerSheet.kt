@@ -26,7 +26,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AddToHomeScreen
+import androidx.compose.material.icons.automirrored.rounded.AddToHomeScreen
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CreateNewFolder
@@ -319,7 +319,7 @@ fun AppDrawerSheet(
                 )
                 Spacer(modifier = Modifier.height(14.dp))
                 DrawerMenuAction(Icons.Rounded.PlayArrow, "Launch") { onLaunchApp(app); menuApp = null }
-                DrawerMenuAction(Icons.Rounded.AddToHomeScreen, "Add to Home Screen") { onPinToHome(app); menuApp = null }
+                DrawerMenuAction(Icons.AutoMirrored.Rounded.AddToHomeScreen, "Add to Home Screen") { onPinToHome(app); menuApp = null }
                 DrawerMenuAction(Icons.Rounded.Dock, "Pin to Floating Dock") { onPinToDock(app); menuApp = null }
                 if (folders.isNotEmpty()) {
                     DrawerMenuAction(Icons.Rounded.CreateNewFolder, "Add to Folder") {
